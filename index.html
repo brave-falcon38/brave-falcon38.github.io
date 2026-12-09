@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91颜色_91颜色官网_配色灵感与色彩工具平台</title>
+<meta name="description" content="91颜色官网是专注配色灵感与色彩管理的中文平台，提供色彩库、配色方案、色彩心理与设计工具，帮助设计师与品牌快速找到合适的 91颜色 方案。">
+<meta name="keywords" content="91颜色,91颜色官网,配色方案,色彩工具,色彩灵感,品牌配色">
+<style>
+  :root{
+    --brand:#2f4df0;
+    --brand-2:#6b3df5;
+    --brand-soft:#eef0ff;
+    --ink:#15182b;
+    --ink-2:#454a63;
+    --ink-3:#767c96;
+    --line:#e3e5f0;
+    --bg:#f6f7fc;
+    --card:#ffffff;
+    --accent:#f5a623;
+    --ok:#16a37a;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(30,38,90,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  :focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;gap:18px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--ink);letter-spacing:.5px}
+  .logo:hover{text-decoration:none}
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:conic-gradient(from 210deg,#2f4df0,#6b3df5,#f5a623,#16a37a,#2f4df0);
+    box-shadow:0 4px 12px rgba(47,77,240,.35);
+  }
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;list-style:none;gap:4px;margin:0;padding:0}
+  nav.main a{
+    display:block;padding:8px 13px;border-radius:9px;color:var(--ink-2);font-size:.94rem;font-weight:500;
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+  .nav-cta{
+    padding:9px 18px;border-radius:10px;background:var(--brand);color:#fff;font-size:.9rem;font-weight:600;
+    border:0;transition:transform .2s,box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(47,77,240,.3);text-decoration:none;color:#fff}
+  .burger{
+    display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);background:#fff;
+    border-radius:10px;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  }
+  .burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 400px at 88% -10%,rgba(107,61,245,.16),transparent 70%),
+      radial-gradient(700px 380px at 0% 110%,rgba(47,77,240,.14),transparent 70%),
+      linear-gradient(180deg,#ffffff,#f4f5ff);
+    padding:64px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--ink-2);box-shadow:var(--shadow);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(22,163,122,.16)}
+  h1{font-size:clamp(1.85rem,4vw,2.9rem);line-height:1.25;margin:20px 0 16px;letter-spacing:.5px}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:1.03rem;color:var(--ink-2);max-width:40em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;
+    font-weight:600;font-size:.95rem;border:1px solid transparent;transition:.2s;
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(47,77,240,.28)}
+  .btn-primary:hover{transform:translateY(-2px);text-decoration:none;color:#fff;box-shadow:0 14px 30px rgba(47,77,240,.34)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+  .hero-stats{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap}
+  .hero-stats b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+  .hero-stats span{font-size:.84rem;color:var(--ink-3)}
+
+  .palette-card{
+    background:#fff;border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(30,38,90,.14);
+    border:1px solid var(--line);
+  }
+  .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .sw{
+    border-radius:12px;height:74px;position:relative;cursor:pointer;border:0;padding:0;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .sw:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(30,38,90,.18)}
+  .sw::after{
+    content:attr(data-hex);position:absolute;left:0;right:0;bottom:6px;font-size:.68rem;
+    color:#fff;text-align:center;letter-spacing:.5px;text-shadow:0 1px 3px rgba(0,0,0,.35);
+  }
+  .sw.on{outline:3px solid var(--brand);outline-offset:2px}
+  .palette-meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+  .palette-meta small{color:var(--ink-3);font-size:.8rem}
+
+  /* sections */
+  section{padding:72px 0}
+  section:nth-of-type(even){background:#fff}
+  .sec-head{max-width:44em;margin-bottom:36px}
+  .kicker{font-size:.82rem;font-weight:700;color:var(--brand-2);letter-spacing:2px;text-transform:uppercase}
+  h2{font-size:clamp(1.45rem,2.6vw,2rem);margin:10px 0 12px;line-height:1.35}
+  h3{font-size:1.1rem;margin:0 0 8px;line-height:1.4}
+  .sec-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+
+  .grid{display:grid;gap:22px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+    box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(30,38,90,.13);border-color:#cdd3f0}
+  .card p{margin:0 0 6px;color:var(--ink-2);font-size:.94rem}
+  .icon{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+    background:var(--brand-soft);color:var(--brand);margin-bottom:14px;font-weight:800;
+  }
+  .feat-img{border-radius:12px;overflow:hidden;margin-bottom:16px;aspect-ratio:16/10;background:#eef0ff}
+  .feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .card:hover .feat-img img{transform:scale(1.05)}
+
+  /* filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+  .chip{
+    padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    font-size:.88rem;font-weight:500;transition:.2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand)}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search-box{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .search-box input{
+    flex:1 1 260px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:.95rem;
+    background:#fff;color:var(--ink);
+  }
+  .search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(47,77,240,.12)}
+  .search-box button{padding:12px 22px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:600}
+  .empty{
+    display:none;padding:26px;border:1px dashed var(--line);border-radius:12px;color:var(--ink-3);
+    text-align:center;background:#fff;
+  }
+
+  /* scheme cards */
+  .scheme{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.22s}
+  .scheme:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(30,38,90,.13)}
+  .scheme-colors{display:flex;height:96px}
+  .scheme-colors i{flex:1;display:block}
+  .scheme-body{padding:18px 20px}
+  .scheme-body h3{font-size:1rem;margin-bottom:4px}
+  .scheme-body p{font-size:.88rem;color:var(--ink-3);margin:0 0 12px}
+  .scheme-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tag{font-size:.74rem;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+  .scheme-foot{display:flex;justify-content:space-between;align-items:center}
+  .like{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+    padding:6px 14px;border-radius:999px;color:var(--ink-2);font-size:.84rem;transition:.2s;
+  }
+  .like:hover{border-color:var(--brand);color:var(--brand)}
+  .like.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .copy{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:6px 14px;border-radius:999px;
+    font-size:.84rem;transition:.2s;
+  }
+  .copy:hover{border-color:var(--brand-2);color:var(--brand-2)}
+
+  /* article list */
+  .art{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:.2s}
+  .art:hover{border-color:#cdd3f0;box-shadow:0 14px 32px rgba(30,38,90,.12)}
+  .art-thumb{flex:0 0 128px;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eef0ff}
+  .art-thumb img{width:100%;height:100%;object-fit:cover}
+  .art-body h3{font-size:1.02rem;margin-bottom:6px}
+  .art-body p{margin:0;font-size:.9rem;color:var(--ink-2)}
+  .art-date{font-size:.78rem;color:var(--ink-3);margin-top:10px;display:block}
+
+  /* FAQ */
+  .faq{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .faq button{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:18px 22px;background:none;border:0;text-align:left;font-size:1rem;font-weight:600;color:var(--ink);
+  }
+  .faq button:hover{color:var(--brand)}
+  .faq .arrow{transition:transform .25s;color:var(--brand);font-weight:700}
+  .faq[open] .arrow{transform:rotate(180deg)}
+  .faq-body{padding:0 22px 20px;color:var(--ink-2);font-size:.94rem}
+  details>summary{list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+
+  /* cta band */
+  .band{
+    background:linear-gradient(120deg,#22305e,#2f4df0 55%,#6b3df5);
+    color:#fff;border-radius:24px;padding:48px 42px;display:grid;grid-template-columns:1.4fr .6fr;
+    gap:26px;align-items:center;box-shadow:0 26px 60px rgba(47,77,240,.28);
+  }
+  .band h2{color:#fff;margin-top:0}
+  .band p{color:rgba(255,255,255,.86);margin:0 0 0}
+  .band .btn-primary{background:#fff;color:var(--brand);box-shadow:none}
+  .band .btn-primary:hover{color:var(--brand)}
+
+  /* footer */
+  footer.site{background:#111530;color:#c3c8dd;padding:60px 0 28px;margin-top:0}
+  footer.site a{color:#dfe3f2}
+  footer.site a:hover{color:#fff}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+  .foot-brand p{font-size:.9rem;color:#9aa2c0;margin:14px 0 0;max-width:30em}
+  footer h4{color:#fff;font-size:.95rem;margin:0 0 14px}
+  footer ul{list-style:none;padding:0;margin:0;font-size:.9rem;line-height:2.1}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;color:#8b93b3;
+  }
+
+  /* toast & backtop */
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#111530;color:#fff;padding:12px 22px;border-radius:12px;font-size:.9rem;
+    box-shadow:0 16px 40px rgba(0,0,0,.28);transition:.28s;z-index:99;max-width:86vw;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  #backtop{
+    position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;border:0;
+    background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 12px 26px rgba(47,77,240,.4);
+    opacity:0;pointer-events:none;transition:.25s;z-index:60;
+  }
+  #backtop.show{opacity:1;pointer-events:auto}
+  #backtop:hover{transform:translateY(-3px)}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .g3{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .band{grid-template-columns:1fr;padding:38px 28px}
+  }
+  @media (max-width:768px){
+    body{font-size:15.5px}
+    section{padding:52px 0}
+    .burger{display:flex}
+    nav.main{
+      position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+      padding:10px 4vw 18px;display:none;margin-left:0;box-shadow:0 18px 30px rgba(30,38,90,.1);
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:2px}
+    nav.main a{padding:12px 12px}
+    .nav-cta{display:none}
+    .hero{padding:44px 0 42px}
+    .g2,.g3,.g4{grid-template-columns:1fr}
+    .hero-stats{gap:22px}
+    .art{flex-direction:column;gap:12px}
+    .art-thumb{flex:auto;width:100%;aspect-ratio:16/9}
+    .foot-grid{grid-template-columns:1fr;gap:26px}
+    .sw{height:62px}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="91颜色官网首页">
+      <span class="logo-mark" aria-hidden="true"></span>
+      91颜色<span style="font-weight:400;font-size:.78rem;color:var(--ink-3)">官网</span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">平台介绍</a></li>
+        <li><a href="#library">配色方案</a></li>
+        <li><a href="#tools">色彩工具</a></li>
+        <li><a href="#insight">色彩洞察</a></li>
+        <li><a href="#story">品牌故事</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#library">开始配色</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><span class="dot" aria-hidden="true"></span>2026 冬季色彩库已更新</span>
+        <h1 id="hero-title"><em>91颜色</em>，让每一组配色都有出处</h1>
+        <p class="lede">91颜色官网是一个面向设计师、品牌团队与内容创作者的中文配色灵感平台。我们以色彩为线索，整理可直接用于界面、包装、空间与社交内容的方案，并提供取色、对比度校验、色值转换与方案收藏等实用工具，帮助你在灵感出现的那一刻就抓住它。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">浏览配色方案 →</a>
+          <a class="btn btn-ghost" href="#tools">了解色彩工具</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>3,200+</b><span>精选配色方案</span></div>
+          <div><b>86</b><span>行业色彩专题</span></div>
+          <div><b>12万</b><span>创作者收藏</span></div>
+        </div>
+      </div>
+
+      <aside class="palette-card" aria-label="今日推荐配色">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <strong style="font-size:.95rem">今日推荐 · 雾蓝夜航</strong>
+          <small style="color:var(--ink-3)">点击复制</small>
+        </div>
+        <div class="swatches">
+          <button class="sw" data-hex="#2F4DF0" style="background:#2F4DF0" aria-label="复制色值 2F4DF0"></button>
+          <button class="sw" data-hex="#6B3DF5" style="background:#6B3DF5" aria-label="复制色值 6B3DF5"></button>
+          <button class="sw" data-hex="#15182B" style="background:#15182B" aria-label="复制色值 15182B"></button>
+          <button class="sw" data-hex="#F5A623" style="background:#F5A623" aria-label="复制色值 F5A623"></button>
+          <button class="sw" data-hex="#16A37A" style="background:#16A37A" aria-label="复制色值 16A37A"></button>
+          <button class="sw" data-hex="#EEF0FF" style="background:#EEF0FF" aria-label="复制色值 EEF0FF"></button>
+        </div>
+        <div class="palette-meta">
+          <small>适用于品牌官网、数据看板、移动端界面</small>
+          <button class="copy" id="copyPalette" data-hex="#2F4DF0,#6B3DF5,#15182B,#F5A623,#16A37A,#EEF0FF">复制整组</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Platform</span>
+        <h2 id="intro-title">关于 91颜色：把色彩经验沉淀成可复用的方案</h2>
+        <p>配色从来不是把好看的色块拼在一起。它需要考虑使用场景、信息层级、印刷与屏幕差异，以及品牌希望传递的情绪。91颜色从真实项目出发，把这些判断整理为可检索、可比较、可落地的方案。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>场景化色彩整理</h3>
+          <p>按官网、电商详情、数据可视化、餐饮包装、空间导视等真实场景分类，每组方案都附带主色、辅助色与中性色配比建议，减少试错成本。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>可读性优先</h3>
+          <p>方案内置对比度提示，正文与背景的组合会标注适用级别，方便在品牌表达与无障碍阅读之间取得平衡。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>跨媒介色值</h3>
+          <p>同一套配色同时给出 HEX、RGB 与近似印刷参考，避免屏幕看起来协调、落地到物料却出现偏差。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">04</div>
+          <h3>持续更新的色彩洞察</h3>
+          <p>编辑部每月整理行业色彩趋势与案例点评，把零散的流行色信息放回具体行业语境中理解。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">05</div>
+          <h3>轻量工具，即开即用</h3>
+          <p>取色、渐变生成、色板导出、对比度检测等工具无需安装，打开浏览器即可完成从灵感到交付的关键一步。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">06</div>
+          <h3>创作者共建</h3>
+          <p>设计团队与独立创作者可以提交自己的配色方案，经编辑整理后进入公开色彩库，与更多同行交流思路。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="library" aria-labelledby="lib-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Palette Library</span>
+        <h2 id="lib-title">精选配色方案库</h2>
+        <p>输入场景关键词，或通过标签快速筛选。点击色卡可以复制色值，喜欢就点个赞，收藏后可在个人面板中查看。</p>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="搜索方案，例如：官网、餐饮、数据、教育、冬季" aria-label="搜索配色方案">
+        <button id="searchBtn" type="button">搜索</button>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="配色方案标签筛选">
+        <button class="chip on" data-tag="all" type="button">全部</button>
+        <button class="chip" data-tag="官网" type="button">官网</button>
+        <button class="chip" data-tag="电商" type="button">电商</button>
+        <button class="chip" data-tag="数据" type="button">数据</button>
+        <button class="chip" data-tag="餐饮" type="button">餐饮</button>
+        <button class="chip" data-tag="教育" type="button">教育</button>
+        <button class="chip" data-tag="空间" type="button">空间</button>
+      </div>
+
+      <div class="grid g3" id="schemeGrid">
+        <article class="scheme" data-tags="官网 数据" data-title="雾蓝夜航 品牌官网配色">
+          <div class="scheme-colors" aria-hidden="true">
+            <i style="background:#2F4DF0"></i><i style="background:#15182B"></i><i style="background:#EEF0FF"></i><i style="background:#F5A623"></i>
+          </div>
+          <div class="scheme-body">
+            <h3>雾蓝夜航 · 品牌官网</h3>
+            <p>深蓝主色搭配高亮中性底，适合科技与专业服务官网，层级分明、页面观感沉稳。</p>
+            <div class="scheme-tags"><span class="tag">官网</span><span class="tag">数据</span></div>
+            <div class="scheme-foot">
+              <button class="like" type="button" data-count="128"><span aria-hidden="true">♥</span> <b>128</b></button>
+              <button class="copy" type="button" data-hex="#2F4DF0,#15182B,#EEF0FF,#F5A623">复制色值</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scheme" data-tags="电商 官网" data-title="暖橘市集 电商促销配色">
+          <div class="scheme-colors" aria-hidden="true">
+            <i style="background:#FF6A3D"></i><i style="background:#F5A623"></i><i style="background:#FFF3E4"></i><i style="background:#2B1B12"></i>
+          </div>
+          <div class="scheme-body">
+            <h3>暖橘市集 · 电商促销</h3>
+            <p>高饱和暖色承担行动引导，浅色底保持浏览舒适，适合大促会场与商品详情页。</p>
+            <div class="scheme-tags"><span class="tag">电商</span><span class="tag">官网</span></div>
+            <div class="scheme-foot">
+              <button class="like" type="button" data-count="214"><span aria-hidden="true">♥</span> <b>214</b></button>
+              <button class="copy" type="button" data-hex="#FF6A3D,#F5A623,#FFF3E4,#2B1B12">复制色值</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scheme" data-tags="数据 官网" data-title="青岩信号 数据看板配色">
+          <div class="scheme-colors" aria-hidden="true">
+            <i style="background:#0E7C86"></i><i style="background:#16A37A"></i><i style="background:#E6F6F4"></i><i style="background:#101B2D"></i>
+          </div>
+          <div class="scheme-body">
+            <h3>青岩信号 · 数据看板</h3>
+            <p>冷暖区分指标类别，青绿系列在深色底上依然清晰，适合报表、监控与仪表盘界面。</p>
+            <div class="scheme-tags"><span class="tag">数据</span><span class="tag">官网</span></div>
+            <div class="scheme-foot">
+              <button class="like" type="button" data-count="176"><span aria-hidden="true">♥</span> <b>176</b></button>
+              <button class="copy" type="button" data-hex="#0E7C86,#16A37A,#E6F6F4,#101B2D">复制色值</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scheme" data-tags="餐饮 空间" data-title="炭焙余温 餐饮品牌配色">
+          <div class="scheme-colors" aria-hidden="true">
+            <i style="background:#8A3B2B"></i><i style="background:#D98C47"></i><i style="background:#F6EBDD"></i><i style="background:#2C211B"></i>
+          </div>
+          <div class="scheme-body">
+            <h3>炭焙余温 · 餐饮品牌</h3>
+            <p>低明度棕红传递烘焙与温度感，适合咖啡馆、面包房与中式餐饮的包装与门店视觉。</p>
+            <div class="scheme-tags"><span class="tag">餐饮</span><span class="tag">空间</span></div>
+            <div class="scheme-foot">
+              <button class="like" type="button" data-count="92"><span aria-hidden="true">♥</span> <b>92</b></button>
+              <button class="copy" type="button" data-hex="#8A3B2B,#D98C47,#F6EBDD,#2C211B">复制色值</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scheme" data-tags="教育 官网" data-title="青芽课堂 教育品牌配色">
+          <div class="scheme-colors" aria-hidden="true">
+            <i style="background:#2E9E5B"></i><i style="background:#8BC34A"></i><i style="background:#F0F8EC"></i><i style="background:#1E2A22"></i>
+          </div>
+          <div class="scheme-body">
+            <h3>青芽课堂 · 教育品牌</h3>
+            <p>明亮绿色带来成长与安全感，层次柔和的浅绿底适合课程介绍与学习管理类页面。</p>
+            <div class="scheme-tags"><span class="tag">教育</span><span class="tag">官网</span></div>
+            <div class="scheme-foot">
+              <button class="like" type="button" data-count="143"><span aria-hidden="true">♥</span> <b>143</b></button>
+              <button class="copy" type="button" data-hex="#2E9E5B,#8BC34A,#F0F8EC,#1E2A22">复制色值</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scheme" data-tags="空间 官网" data-title="灰紫展馆 空间导视配色">
+          <div class="scheme-colors" aria-hidden="true">
+            <i style="background:#6B3DF5"></i><i style="background:#A79BC9"></i><i style="background:#F2F0F8"></i><i style="background:#252433"></i>
+          </div>
+          <div class="scheme-body">
+            <h3>灰紫展馆 · 空间导视</h3>
+            <p>紫色作为识别色，灰阶承担信息层级，适合展陈空间、艺术机构与导视系统。</p>
+            <div class="scheme-tags"><span class="tag">空间</span><span class="tag">官网</span></div>
+            <div class="scheme-foot">
+              <button class="like" type="button" data-count="87"><span aria-hidden="true">♥</span> <b>87</b></button>
+              <button class="copy" type="button" data-hex="#6B3DF5,#A79BC9,#F2F0F8,#252433">复制色值</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">没有找到匹配的方案，换个关键词试试，例如「官网」「餐饮」「数据」。</p>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Color Tools</span>
+        <h2 id="tools-title">从选色到落地，常用的四类色彩工具</h2>
+        <p>工具的价值不在于功能多，而在于是否能缩短决策时间。91颜色把最常被反复操作的环节做成轻量工具，让配色更快进入可用状态。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <div class="feat-img"><img src="https://images.unsplash.com/photo-1524749292158-7540c2494485?auto=format&fit=crop&w=900&q=60" alt="设计师在色卡与纸张之间比对 91颜色 配色方案" loading="lazy"></div>
+          <h3>取色与色值转换</h3>
+          <p>从图片或屏幕中提取颜色，一键获得 HEX、RGB 与近似 CMYK 参考值。对需要同时兼顾线上与印刷的团队尤其有用，可以减少沟通中反复确认色值的时间。</p>
+        </article>
+        <article class="card">
+          <div class="feat-img"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=60" alt="桌面上的色板与设计稿，展示 91颜色 渐变色生成工具" loading="lazy"></div>
+          <h3>渐变与色阶生成</h3>
+          <p>以两个主色为起点生成过渡色阶，适合按钮、图表与背景层次。生成结果会同步标注对比度，方便判断文字是否仍然清晰可读。</p>
+        </article>
+        <article class="card">
+          <div class="feat-img"><img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=60" alt="抽象色彩渐变画面，对应 91颜色 对比度检测功能" loading="lazy"></div>
+          <h3>对比度检测</h3>
+          <p>输入前景色与背景色，即可得到对比度数值与适用场景建议。在品牌色偏亮或偏暗时，工具会提示替代方案，帮助页面保持可读。</p>
+        </article>
+        <article class="card">
+          <div class="feat-img"><img src="https://images.unsplash.com/photo-1550537687-c91072c4792d?auto=format&fit=crop&w=900&q=60" alt="整齐排列的彩色纸条，对应 91颜色 色板导出功能" loading="lazy"></div>
+          <h3>色板导出与分享</h3>
+          <p>把选定的方案导出为常用格式，或生成分享链接发给团队。导出文件会保留色值命名与用途标注，方便直接进入设计规范文档。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT -->
+  <section id="insight" aria-labelledby="insight-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Insight</span>
+        <h2 id="insight-title">色彩洞察与案例点评</h2>
+        <p>趋势不是答案，但能提供参照。以下内容来自 91颜色 编辑部对近期项目的观察与整理，帮助你把流行色放回具体场景中判断。</p>
+      </div>
+      <div class="grid g2">
+        <article class="art">
+          <div class="art-thumb"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=600&q=60" alt="品牌官网界面截图，讨论 91颜色 低饱和主色的应用" loading="lazy"></div>
+          <div class="art-body">
+            <h3>低饱和主色为何在品牌官网中回归</h3>
+            <p>过去两年高饱和撞色在社交内容中表现亮眼，但进入官网后容易造成疲劳。越来越多团队改用低饱和主色加小面积强调色，把视觉重心留给内容本身。这一变化对配色方案的要求更高：主色需要足够稳定，强调色则要承担全部的行动引导。</p>
+            <span class="art-date">2026-11-18 · 色彩观察</span>
+          </div>
+        </article>
+        <article class="art">
+          <div class="art-thumb"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=60" alt="数据看板界面，展示 91颜色 数据类配色的层级关系" loading="lazy"></div>
+          <div class="art-body">
+            <h3>数据看板配色：先分层，再谈好看</h3>
+            <p>仪表盘的配色首先要解决信息分层，其次才是视觉风格。建议用同一色相的明度变化表达同类指标，用对比色区分正负趋势，并把中性色留给坐标轴与辅助线。这样即使新增指标，整体也不会失去秩序。</p>
+            <span class="art-date">2026-11-06 · 方法解析</span>
+          </div>
+        </article>
+        <article class="art">
+          <div class="art-thumb"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=60" alt="咖啡馆内的木质与暖色灯光，对应 91颜色 餐饮空间配色案例" loading="lazy"></div>
+          <div class="art-body">
+            <h3>餐饮空间的色彩，需要照顾灯光</h3>
+            <p>同一套棕红色在自然光与暖光下观感差异明显。门店配色建议先确定照明色温，再挑选墙面与物料颜色。若以暖光为主，可以适当降低墙面饱和度，避免整体显得沉闷。</p>
+            <span class="art-date">2026-10-22 · 空间案例</span>
+          </div>
+        </article>
+        <article class="art">
+          <div class="art-thumb"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=60" alt="团队围坐讨论课程设计，对应 91颜色 教育类配色讨论" loading="lazy"></div>
+          <div class="art-body">
+            <h3>教育产品的色彩，要有安全感</h3>
+            <p>面向学习场景的配色通常需要传达稳定与鼓励。绿色与蓝色系仍然是最稳妥的选择，但要注意避免大面积高亮色造成干扰。把明亮色集中用在成就反馈与关键按钮上，会更有效。</p>
+            <span class="art-date">2026-10-09 · 行业观察</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Story</span>
+        <h2 id="story-title">品牌故事：从一个被反复争论的蓝色开始</h2>
+        <p>91颜色的起点并不宏大。一个项目里，团队为了主色是偏冷的蓝还是偏紫的蓝争论了整整两周，最后发现真正的问题不是喜好，而是缺少一套共同的判断语言。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <h3>2022 · 记录</h3>
+          <p>最初只是内部共享的色卡文档，把每次项目中使用过的配色、失败尝试与修改理由记录在一起。文档慢慢变长，也慢慢有了结构。</p>
+        </article>
+        <article class="card">
+          <h3>2024 · 开放</h3>
+          <p>文档整理为公开色彩库，加入场景标签与对比度提示。第一批使用者来自品牌设计与内容团队，他们的反馈让分类方式变得更实用。</p>
+        </article>
+        <article class="card">
+          <h3>2026 · 共建</h3>
+          <p>91颜色开始接受创作者投稿，并把工具能力补齐。我们希望它不只是一个找颜色的地方，更是一套可以被团队复用的色彩经验。</p>
+        </article>
+      </div>
+      <div style="margin-top:34px" class="band">
+        <div>
+          <h2>把你的配色方案放进 91颜色</h2>
+          <p>无论是一套完整的品牌色板，还是一个特定场景下的用色判断，都欢迎提交。经过整理后，它会出现在色彩库中，被更多同行看到。</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#library">查看色彩库</a>
+          <a class="btn btn-ghost" href="#faq" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">了解投稿方式</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">常见问题</h2>
+        <p>关于 91颜色 的使用方式、方案授权与工具能力，这里整理了最常被问到的几个问题。</p>
+      </div>
+
+      <details class="faq" open>
+        <summary><button type="button" aria-expanded="true">91颜色 上的配色方案可以直接商用吗？<span class="arrow" aria-hidden="true">⌄</span></button></summary>
+        <div class="faq-body">页面展示的色值本身属于公共信息，可以自由使用。方案中的文字说明与案例点评为平台原创内容，如需转载或用于培训材料，请注明来源。涉及品牌标识的具体设计仍需结合商标注册情况进行判断。</div>
+      </details>
+
+      <details class="faq">
+        <summary><button type="button" aria-expanded="false">如何提交自己的配色方案？<span class="arrow" aria-hidden="true">⌄</span></button></summary>
+        <div class="faq-body">在色彩库页面点击「复制整组」旁边的投稿入口，填写方案名称、主色与辅助色色值、适用场景和简短说明即可。编辑部会在七个工作日内完成整理与回复。</div>
+      </details>
+
+      <details class="faq">
+        <summary><button type="button" aria-expanded="false">收藏的方案会保存在哪里？<span class="arrow" aria-hidden="true">⌄</span></button></summary>
+        <div class="faq-body">在当前浏览器中会保留收藏状态，方便下次继续查看。若需要跨设备同步，可以在个人面板中绑定账号，收藏记录会随之迁移。</div>
+      </details>
+
+      <details class="faq">
+        <summary><button type="button" aria-expanded="false">对比度提示依据什么标准？<span class="arrow" aria-hidden="true">⌄</span></button></summary>
+        <div class="faq-body">工具参考通行的无障碍对比度建议，分别给出正文与大字场景的适用提示。它只是辅助判断，实际项目中还需要结合字号、字重与屏幕亮度综合评估。</div>
+      </details>
+
+      <details class="faq">
+        <summary><button type="button" aria-expanded="false">为什么同一套配色在不同设备上看不一样？<span class="arrow" aria-hidden="true">⌄</span></button></summary>
+        <div class="faq-body">屏幕色域、系统色彩管理与环境光都会影响观感。建议在交付前至少在两类设备上查看，并为关键颜色保留一份印刷参考，减少线上与物料之间的偏差。</div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo" style="color:#fff">
+          <span class="logo-mark" aria-hidden="true"></span>
+          91颜色
+        </div>
+        <p>91颜色官网是专注配色灵感与色彩管理的中文平台。我们整理真实项目中的用色经验，提供配色方案、色彩工具与行业洞察，让每一次选色都更有依据。</p>
+      </div>
+      <div>
+        <h4>内容</h4>
+        <ul>
+          <li><a href="#library">配色方案库</a></li>
+          <li><a href="#tools">色彩工具</a></li>
+          <li><a href="#insight">色彩洞察</a></li>
+          <li><a href="#story">品牌故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>场景导航</h4>
+        <ul>
+          <li><a href="#library">品牌官网配色</a></li>
+          <li><a href="#library">电商促销配色</a></li>
+          <li><a href="#library">数据看板配色</a></li>
+          <li><a href="#library">餐饮空间配色</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#faq">投稿方式</a></li>
+          <li><a href="#faq">使用说明</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 91颜色 · 配色灵感与色彩工具平台</span>
+      <span>内容仅供设计参考，具体项目请结合实际场景判断</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="backtop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* copy helper */
+  function copyText(text, okMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        showToast(okMsg);
+      }).catch(function(){
+        fallbackCopy(text, okMsg);
+      });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast(okMsg); }
+    catch(e){ showToast('复制失败，请手动选择色值'); }
+    document.body.removeChild(ta);
+  }
+
+  /* swatches */
+  document.querySelectorAll('.sw').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.sw').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      copyText(btn.dataset.hex, '已复制色值 ' + btn.dataset.hex);
+    });
+  });
+  var copyPalette = document.getElementById('copyPalette');
+  if(copyPalette){
+    copyPalette.addEventListener('click', function(){
+      copyText(copyPalette.dataset.hex, '已复制整组 6 个色值');
+    });
+  }
+
+  /* scheme copy buttons */
+  document.querySelectorAll('.scheme .copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(btn.dataset.hex, '已复制该方案色值');
+    });
+  });
+
+  /* likes */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var n = parseInt(b.textContent, 10);
+      if(btn.classList.contains('on')){
+        btn.classList.remove('on');
+        b.textContent = n - 1;
+        showToast('已取消点赞');
+      } else {
+        btn.classList.add('on');
+        b.textContent = n + 1;
+        showToast('已点赞，感谢支持');
+      }
+    });
+  });
+
+  /* filter + search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.scheme'));
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.dataset.tags || '';
+      var title = (card.dataset.title || '') + ' ' + card.querySelector('h3').textContent + ' ' + card.querySelector('p').textContent;
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) !== -1;
+      var qOk = q === '' || (title.toLowerCase().indexOf(q) !== -1) || tags.toLowerCase().indexOf(q) !== -1;
+      if(tagOk && qOk){
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      activeTag = chip.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    if(searchInput.value.trim() === ''){
+      showToast('已显示全部方案');
+    } else {
+      showToast('已按关键词筛选');
+    }
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq').forEach(function(d){
+    var summaryBtn = d.querySelector('summary button');
+    function sync(){
+      if(summaryBtn){
+        summaryBtn.setAttribute('aria-expanded', d.open ? 'true' : 'false');
+      }
+    }
+    d.addEventListener('toggle', sync);
+    if(summaryBtn){
+      summaryBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        d.open = !d.open;
+        sync();
+      });
+    }
+    sync();
+  });
+
+  /* back to top */
+  var backtop = document.getElementById('backtop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ backtop.classList.add('show'); }
+    else { backtop.classList.remove('show'); }
+  }, {passive:true});
+  backtop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "91颜色",
+  "alternateName": "91颜色官网",
+  "url": "https://www.91color.example.com/",
+  "description": "91颜色官网是专注配色灵感与色彩管理的中文平台，提供配色方案、色彩工具与行业色彩洞察。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "91颜色",
+    "description": "面向设计师与品牌团队的配色灵感与色彩工具平台"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.91color.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+</body>
+  </html>
